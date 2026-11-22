@@ -7,5 +7,10 @@ test("empty releases produce no Markdown", () => {
 });
 
 test("lists each change", () => {
-  assert.equal(markdown(["Add preview"]), "- Add preview");
+  assert.equal(markdown(["Add preview"]), "## Other changes\n\n- Add preview");
+});
+
+test("groups features before scoped fixes", () => {
+  assert.equal(markdown(["fix(cli): keep Unicode", "feat: add preview"]),
+    "## Features\n\n- add preview\n\n## Fixes\n\n- cli: keep Unicode");
 });
